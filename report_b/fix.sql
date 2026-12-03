@@ -1,4 +1,3 @@
-EXPLAIN (ANALYZE, BUFFERS)
 SELECT a.account_id, a.name,
        ROUND(SUM(p.play_duration_seconds) / 60.0, 1) AS minutes
 FROM   accounts a
