@@ -5,3 +5,6 @@ FROM   plays p
 WHERE  p.user_id = 1
 ORDER  BY p.played_at DESC
 LIMIT  50;
+CREATE INDEX IF NOT EXISTS idx_plays_user_played ON plays (user_id, played_at) INCLUDE (track_id);
+VACUUM plays;
+ANALYZE plays;
